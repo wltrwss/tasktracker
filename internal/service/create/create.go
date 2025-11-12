@@ -28,9 +28,7 @@ func NewTask(db *sql.DB) error {
 	for {
 		fmt.Println("ВВЕДИТЕ НАЗВАНИЕ ЗАДАЧИ:")
 		name, _ = reader.ReadString('\n')
-		name = strings.TrimSpace(name)
-
-		if name == "" {
+		if name = strings.TrimSpace(name); name == "" {
 			fmt.Println("ERROR: НАЗВАНИЕ ЗАДАЧИ НЕ МОЖЕТ БЫТЬ ПУСТЫМ. ПОВТОРИТЕ ПОПЫТКУ.")
 			continue
 		}
@@ -62,11 +60,11 @@ func NewTask(db *sql.DB) error {
 		if deadlineInput == "" || err != nil || deadline.Before(now) {
 			switch true {
 			case err != nil:
-				fmt.Println("INPUT ERROR | time.Parse:", err)
+				fmt.Printf("time.Parse - ошибка парсинга: %v\n", err)
 			case deadlineInput == "":
-				fmt.Println("INPUT ERROR | time.Parse: The task deadline cannot be empty. Please try again.")
-			case deadlineInput < now.String():
-				fmt.Println("INPUT ERROR | time.Parse: The deadline date cannot be earlier than the current date. Please try again.")
+				fmt.Println("time.Parse - дата не может быть пустой. Попробуйте ещё раз")
+			case deadline.Before(now):
+				fmt.Println("time.Parse - дата не может быть ранее текущей даты. Попробуйте ещё раз")
 			}
 			continue
 		}
@@ -80,9 +78,8 @@ func NewTask(db *sql.DB) error {
 	}
 
 	query := "INSERT INTO main.tasks (name, deadline) VALUES ($1, $2)"
-	_, err = db.Exec(query, task.Name, task.Deadline)
-	if err != nil {
-		return err
+	if _, err = db.Exec(query, task.Name, task.Deadline); err != nil {
+		return fmt.Errorf("db.Exec прервана:%w ", err)
 	}
 
 	fmt.Println("Задача добавлена в БД.")

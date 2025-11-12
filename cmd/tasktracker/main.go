@@ -3,10 +3,6 @@ package main
 import (
 	"fmt"
 	"tasktracker/internal/connect"
-	"tasktracker/internal/service/change"
-	"tasktracker/internal/service/create"
-	"tasktracker/internal/service/remove"
-	showtask "tasktracker/internal/service/show"
 )
 
 func main() {
@@ -23,30 +19,6 @@ func main() {
 		fmt.Println("СВЯЗЬ С БАЗОЙ ДАННЫХ РАЗОРВАНА")
 	}()
 
-	//Создание новой таски - ТЕСТ
-	err = create.NewTask(db)
-	if err != nil {
-		fmt.Println(err)
-	}
-
-	//Выгрузкка задач из БД- ТЕСТ
-	err = showtask.ShowTasks(db, 0)
-	if err != nil {
-		fmt.Println(err)
-	}
-	err = showtask.ShowTasks(db, 1)
-	if err != nil {
-		fmt.Println(err)
-	}
-	err = showtask.ShowTasks(db, 2)
-	if err != nil {
-		fmt.Println(err)
-	}
-	//Изменение задач - ТЕСТ
-	change.ChangeTask(db, 2)
-
-	//Удаление задач - ТЕСТ
-	remove.DeleteTask(db, 2)
 }
 
 //ТРАБЛЫ
